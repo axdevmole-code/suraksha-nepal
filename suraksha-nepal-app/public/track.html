@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14513f">
+<meta name="robots" content="noindex">
+<meta name="description" content="Live location shared with you through Suraksha Nepal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='85' font-size='85'%3E%F0%9F%8F%94%3C/text%3E%3C/svg%3E">
+<title>Live location - Suraksha Nepal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">🏔️ Suraksha Nepal</div></header>
+<main>
+  <section>
+    <h2>Live location</h2>
+    <div id="view" class="card" aria-live="polite">Loading...</div>
+    <iframe id="map" class="map-frame" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+  </section>
+</main>
+<script src="track.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14513f">
+<meta name="description" content="Step-by-step guides for earthquakes, floods, landslides and fires in Nepal. Works offline, speaks in English and Nepali, and shares your live location.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suraksha Nepal - Disaster Safety Guide">
+<meta property="og:description" content="What to do before, during and after earthquakes, floods, landslides and fires in Nepal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='85' font-size='85'%3E%F0%9F%8F%94%3C/text%3E%3C/svg%3E">
+<title>Suraksha Nepal - Disaster Safety Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">🏔️ Suraksha Nepal</div>
+  <span id="net" class="net on">Online</span>
+  <button id="langTop" class="langtop" onclick="toggleLang()">नेपाली</button>
+  <nav>
+    <a href="#guides" data-t="navGuides">Guides</a>
+    <a href="#recent" data-t="navRecent">Recent events</a>
+    <a href="#ai" data-t="navAi">AI Sathi</a>
+    <a href="#map" data-t="navMap">Map</a>
+    <a href="#locate" data-t="navLocate">Location</a>
+    <a href="#kit" data-t="navKit">Go-Bag</a>
+    <a href="#plan" data-t="navPlan">Family Plan</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1 data-t="heroTitle">Stay calm. Know what to do.</h1>
+    <p data-t="heroText">Nepal sits on an earthquake fault, under monsoon rains and below steep hills. Learn the steps that save lives, even without internet.</p>
+    <button class="sos" onclick="startLive()" data-t="sos">🚨 I am in danger now</button>
+    <div class="numbers">
+      <a href="tel:100" data-t="police">Police 100</a>
+      <a href="tel:101" data-t="fire">Fire 101</a>
+      <a href="tel:102" data-t="amb">Ambulance 102</a>
+      <a href="tel:1144" data-t="tourist">Tourist Police 1144</a>
+    </div>
+  </div>
+  <div class="mountains"></div>
+</section>
+
+<main>
+  <section id="guides">
+    <h2 data-t="hGuides">Disaster guides</h2>
+    <div id="tabs" class="tabs"></div>
+    <div class="phases">
+      <button data-phase="before" onclick="setPhase('before')" data-t="before">Before</button>
+      <button data-phase="during" onclick="setPhase('during')" data-t="during">During</button>
+      <button data-phase="after" onclick="setPhase('after')" data-t="after">After</button>
+    </div>
+    <div id="guideBox" class="card"></div>
+  </section>
+
+  <section id="recent">
+    <h2 data-t="hRecent">Recent disasters in Nepal</h2>
+    <p class="lead" data-t="leadRecent">What happened, and what would have saved lives.</p>
+    <div id="cases"></div>
+  </section>
+
+  <section id="ai">
+    <h2 data-t="hAi">AI Sathi, your safety helper</h2>
+    <p class="lead" data-t="leadAi">Ask in English or Nepali. It works with no internet. Try "bhukampa", "badhi aayo" or "my friend is bleeding".</p>
+    <div class="chatbox">
+      <div id="chat" class="chat" role="log" aria-live="polite"></div>
+      <div id="chips" class="chips"></div>
+      <div class="voicebar">
+        <button id="micBtn" onclick="listen()" data-t="talk">🎤 Talk</button>
+        <button id="handsBtn" onclick="toggleHands()" data-t="hands">🎙️ Hands-free</button>
+        <button id="langBtn" onclick="toggleLang()">English</button>
+        <label><input type="checkbox" id="speakOn"> <span data-t="speakOn">Speak answers</span></label>
+      </div>
+      <div class="ask">
+        <input id="question" type="text" placeholder="Type your question here" autocomplete="off">
+        <button onclick="sendQuestion()" data-t="ask">Ask</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2 data-t="hMap">Map and nearby help</h2>
+    <p class="lead" data-t="leadMap">Find hospitals, police and open ground near you. The map needs internet. Without it, use Send by SMS.</p>
+    <div class="chips">
+      <button onclick="mapSearch('')" data-t="mapMe">📍 My position</button>
+      <button onclick="mapSearch('hospital')" data-t="mapHosp">🏥 Hospitals</button>
+      <button onclick="mapSearch('police station')" data-t="mapPolice">🚓 Police</button>
+      <button onclick="mapSearch('park')" data-t="mapOpen">🌳 Open ground</button>
+    </div>
+    <p id="mapNote" class="small" aria-live="polite"></p>
+    <iframe id="mapFrame" class="map-frame" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+    <p class="row2"><a id="mapLink" class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps" data-t="mapOpenLink">Open in Google Maps</a></p>
+  </section>
+
+  <section id="locate">
+    <h2 data-t="hLocate">Share my live location</h2>
+    <p class="lead" data-t="leadLocate">Family or rescuers can follow you on a link. With no internet, send your position by SMS.</p>
+    <div class="card form">
+      <label><span data-t="lName">Your name</span><input id="shareName" type="text"></label>
+      <label><span data-t="lMsg">Message</span><input id="shareMsg" type="text" data-tp="phMsg" placeholder="Example: I am on the second floor"></label>
+      <div class="row2">
+        <button id="shareBtn" onclick="startShare()" data-t="shareStart">📍 Start sharing</button>
+        <button onclick="smsLocation()" data-t="sms">💬 Send by SMS</button>
+      </div>
+      <div id="shareView"></div>
+    </div>
+  </section>
+
+  <section id="kit">
+    <h2 data-t="hKit">Emergency go-bag</h2>
+    <p class="lead" data-t="leadKit">Tick what you already have. Your list is saved on this phone.</p>
+    <div class="progress"><span id="kitFill"></span></div>
+    <p id="kitText" class="small"></p>
+    <ul id="kitList" class="kit"></ul>
+  </section>
+
+  <section id="plan">
+    <h2 data-t="hPlan">Family emergency plan</h2>
+    <p class="lead" data-t="leadPlan">Decide now where to meet and who to call. Saved on this phone only.</p>
+    <div class="card form">
+      <label><span data-t="lContact">Emergency contact name</span><input id="cName" type="text"></label>
+      <label><span data-t="lPhone">Emergency contact phone</span><input id="cPhone" type="tel"></label>
+      <label><span data-t="lMeet">Meeting place near home</span><input id="meet" type="text" data-tp="phMeet" placeholder="Example: open ground near the school"></label>
+      <label><span data-t="lFar">Out of town contact</span><input id="far" type="tel"></label>
+      <button onclick="savePlan()" data-t="savePlan">Save plan</button>
+      <div id="planView"></div>
+    </div>
+  </section>
+</main>
+
+
+<div id="live" class="live" role="dialog" aria-modal="true">
+  <div class="live-inner">
+    <button class="close" onclick="closeLive()" data-t="close">✕ Close</button>
+    <div id="liveBody"></div>
+    <div id="liveShare" class="live-share"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
